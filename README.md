@@ -2,7 +2,7 @@
 
 A zero-backend, client-side web application for experimenting with custom $N \times M$ chess armies, Alpha-Beta bot simulations, point-buy tactical campaign puzzles with step-by-step walkthroughs, and a Web Worker-powered Bot vs. Bot minimum-points solver.
 
-Built with zero runtime dependencies and native ES Modules so it deploys cleanly to **GitHub Pages** as a project site with relative asset paths (`https://eliteduckie.github.io/Custom-Chess-Sandbox-Tactical-Solver/`).
+Built with zero runtime dependencies and native ES Modules so it deploys cleanly to **GitHub Pages** as a project site with relative asset paths (`https://eliteduckie.github.io/Tactical-Chess-Sandbox-Solver/`).
 
 ---
 
