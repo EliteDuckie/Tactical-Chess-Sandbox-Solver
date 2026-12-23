@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tactical Chess Sandbox &amp; Solver — Test Suite</title>
+  <style>
+    body {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #0d1117;
+      color: #e6edf3;
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .pass { color: #3fb950; }
+    .fail { color: #f85149; }
+    .suite { margin-top: 16px; font-weight: 700; color: #79c0ff; }
+    pre { white-space: pre-wrap; }
+  </style>
+</head>
+<body data-test-status="RUNNING">
+  <h1>Tactical Chess Sandbox &amp; Solver — Unit Tests</h1>
+  <div id="output">Running unit test suite...</div>
+  <script type="module">
+    import { runAllTests } from './test-harness.js';
+    import './move-gen.test.js';
+    import './win-draw.test.js';
+    import './search.test.js';
+    import './solver-levels.test.js';
+
+    const out = document.getElementById('output');
+    try {
+      const summary = await runAllTests();
+      let html = '';
+      for (const suite of summary.results) {
+        html += `<div class="suite">${suite.name}</div>`;
+        for (const t of suite.tests) {
+          const cls = t.ok ? 'pass' : 'fail';
+          const tag = t.ok ? 'PASS' : 'FAIL';
+          html += `<div class="${cls}">&nbsp;&nbsp;[${tag}] ${t.name} (${t.ms}ms)${t.ok ? '' : ' — ' + t.error}</div>`;
+        }
+      }
+      html += `<hr><strong class="${summary.failed === 0 ? 'pass' : 'fail'}">Summary: ${summary.passed}/${summary.total} passed, ${summary.failed} failed (${summary.totalMs}ms)</strong>`;
+      out.innerHTML = html;
+      document.body.dataset.testStatus = summary.failed === 0 ? 'PASS' : 'FAIL';
+      document.body.dataset.testJson = JSON.stringify({
+        passed: summary.passed,
+        failed: summary.failed,
+        total: summary.total,
+        totalMs: summary.totalMs,
+      });
+    } catch (err) {
+      out.innerHTML = `<pre class="fail">CRASH: ${err && err.stack ? err.stack : err}</pre>`;
+      document.body.dataset.testStatus = 'CRASH';
+    }
+  </script>
+</body>
+</html>

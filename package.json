@@ -1,0 +1,10 @@
+{
+  "name": "tactical-chess-sandbox-solver",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-backend client-side Tactical Chess Sandbox, Point-Buy Campaign, and Web Worker Minimum-Points Solver.",
+  "scripts": {
+    "test": "node tests/run-tests.mjs"
+  }
+}

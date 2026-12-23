@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tactical Chess Sandbox &amp; Solver</title>
+  <meta
+    name="description"
+    content="Zero-backend client-side Custom-Board Chess Sandbox with Alpha-Beta AI, Point-Buy Campaign Walkthroughs, Custom Level Builder, and a Web Worker Minimum-Points Solver."
+  />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">♞</div>
+      <div>
+        <h1 class="brand-title">Tactical Chess Sandbox &amp; Solver</h1>
+        <p class="brand-sub">Custom-Board Chess · Smart Bot AI · Point-Buy Campaign · Min-Points Solver</p>
+      </div>
+    </div>
+
+    <nav class="mode-tabs" aria-label="Application Modes">
+      <button type="button" class="mode-tab active" data-mode="sandbox">Sandbox &amp; AI</button>
+      <button type="button" class="mode-tab" data-mode="campaign">Point-Buy Campaign</button>
+      <button type="button" class="mode-tab" data-mode="solver">Min-Points Solver</button>
+      <button type="button" class="mode-tab" data-mode="builder">Level Builder</button>
+    </nav>
+
+    <div class="header-status">
+      <div class="status-pill">
+        <span class="status-dot" id="header-status-dot"></span>
+        <span id="header-status-text">Workers Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left / Center Stage: Eval Bar + Dynamic N x M Chessboard + Playback Transport -->
+    <section class="board-stage" aria-label="Chessboard Arena">
+      <div class="stage-top-bar">
+        <div class="stage-title-group">
+          <strong id="stage-title" style="font-size:15px;">Sandbox &amp; Bot Simulation</strong>
+          <span class="badge gold" id="stage-dim-badge">6×6 · Turn 0/120</span>
+        </div>
+        <span class="badge teal" id="stage-turn-badge">White to Move</span>
+      </div>
+
+      <div id="stage-banner" class="game-banner neutral" role="status">Ready — Click or drag a White piece to move.</div>
+
+      <div class="board-and-eval">
+        <div id="eval-bar-mount"></div>
+        <div class="board-shell" id="board-mount"></div>
+      </div>
+
+      <div class="transport-bar">
+        <div class="transport-buttons">
+          <button type="button" class="btn btn-icon" id="btn-start" title="Jump to Start">|◀</button>
+          <button type="button" class="btn btn-icon" id="btn-prev" title="Step Back">◀</button>
+          <button type="button" class="btn btn-primary" id="btn-play" title="Play / Pause">▶ Play</button>
+          <button type="button" class="btn btn-icon" id="btn-next" title="Step Forward / Step AI">▶</button>
+          <button type="button" class="btn btn-icon" id="btn-end" title="Jump to End">▶|</button>
+          <button type="button" class="btn btn-sm" id="btn-flip" title="Flip Board">⇅ Flip</button>
+          <button type="button" class="btn btn-sm" id="btn-reset" title="Reset Position">↺ Reset</button>
+        </div>
+
+        <div class="speed-control">
+          <label for="speed-slider" style="display:inline-flex;align-items:center;">
+            Speed Delay
+            <span class="help-tip" tabindex="0" role="button" aria-label="Help: Speed Delay" data-tip="Pause duration in milliseconds between moves during Play, Bot vs. Bot simulations, and Replays.">?</span>
+          </label>
+          <input type="range" id="speed-slider" min="100" max="1500" step="50" value="450" />
+          <span id="speed-label" style="font-family:var(--font-mono);min-width:44px;">450ms</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Command Panel (dynamically populated by active mode) -->
+    <aside class="command-panel" id="command-panel" aria-label="Controls Panel"></aside>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
